@@ -279,16 +279,12 @@ class CassowaryTests: XCTestCase {
                 $0.addConstraint(z >= 8)
                 $0.addConstraint(z <= 4.0)
             }
-            solver.updateVariables()
-        } catch let error as CassowaryError {
+
+            XCTFail("Should throw exception")
+        } catch {
             // An error is expected
             print(error.detailedDescription())
-            return
-        } catch {
-            XCTFail("An unexpected error was encountered")
         }
-
-        XCTFail("Should throw exception")
     }
 
     func testPaperExample() throws {

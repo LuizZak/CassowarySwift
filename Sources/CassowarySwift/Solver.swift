@@ -79,7 +79,7 @@ public final class Solver {
     /// `setAutoSolve(true)` is invoked.
     ///
     /// The solver starts with auto-solve on by default.
-    public func setAutoSolve(_ autoSolve: Bool) throws {
+    public func setAutoSolve(_ autoSolve: Bool) throws(CassowaryError) {
         if !self.autoSolve && autoSolve {
             try dualOptimize()
         }
@@ -95,7 +95,7 @@ public final class Solver {
     /// Starts a new solver transaction, invoking the block with the transaction
     /// instance before applying all changes, if the transaction has not been
     /// cancelled before the end of the block.
-    public func withTransaction(_ block: (SolverTransaction) -> Void) throws {
+    public func withTransaction(_ block: (SolverTransaction) -> Void) throws(CassowaryError) {
         let transaction = startTransaction()
 
         block(transaction)
@@ -136,7 +136,7 @@ public final class Solver {
     }
 
     @discardableResult
-    internal func addConstraint(_ constraint: Constraint) throws -> Tag {
+    internal func addConstraint(_ constraint: Constraint) throws(CassowaryError) -> Tag {
         if hasConstraint(constraint) {
             throw CassowaryError.duplicateConstraint(constraint)
         }
@@ -157,7 +157,7 @@ public final class Solver {
     }
 
     /// Remove a constraint from the solver
-    internal func removeConstraint(_ constraint: Constraint) throws {
+    internal func removeConstraint(_ constraint: Constraint) throws(CassowaryError) {
         guard let tag = constraintDict.removeValue(forKey: constraint) else {
             throw CassowaryError.unknownConstraint(constraint)
         }
@@ -193,7 +193,7 @@ public final class Solver {
          - variable: The Variable to add the edit constraint on
          - strength: The strength of the constraint to add. This cannot be "Required".
      */
-    internal func addEditVariable(variable: Variable, strength: Double) throws {
+    internal func addEditVariable(variable: Variable, strength: Double) throws(CassowaryError) {
         guard variableEditInfo[variable] == nil else {
             throw CassowaryError.duplicateEditVariable
         }
@@ -216,7 +216,7 @@ public final class Solver {
 
             let info = EditInfo(constraint: constraint, tag: tag, constant: 0.0)
             variableEditInfo[variable] = info
-        } catch let error as CassowaryError {
+        } catch {
             print(error)
         }
     }
@@ -225,7 +225,7 @@ public final class Solver {
      Remove an edit constraint on the provided variable.
      Throws an error if the variable does not have an edit constraint
      */
-    internal func removeEditVariable(_ variable: Variable) throws {
+    internal func removeEditVariable(_ variable: Variable) throws(CassowaryError) {
         guard let edit = variableEditInfo.removeValue(forKey: variable) else {
             throw CassowaryError.unknownEditVariable
         }
@@ -247,7 +247,7 @@ public final class Solver {
      The variable needs to have been previously added as an edit variable.
      Throws an error if the provided variable has not been previously added as an edit variable.
      */
-    internal func suggestValue(variable: Variable, value: Double) throws {
+    internal func suggestValue(variable: Variable, value: Double) throws(CassowaryError) {
         guard let info = variableEditInfo[variable] else {
             throw CassowaryError.unknownEditVariable
         }
@@ -291,7 +291,7 @@ public final class Solver {
         }
     }
 
-    private func getSubject(constraint: Constraint, row: Row, tag: Tag) throws -> Symbol? {
+    private func getSubject(constraint: Constraint, row: Row, tag: Tag) throws(CassowaryError) -> Symbol? {
         if let subject = chooseSubject(row: row, tag: tag) {
             return subject
         }
@@ -480,7 +480,7 @@ public final class Solver {
      * <p/>
      * This will return false if the constraint cannot be satisfied.
      */
-    private func addWithArtificialVariable(row: Row) throws -> Bool {
+    private func addWithArtificialVariable(row: Row) throws(CassowaryError) -> Bool {
         // Create and add the artificial variable to the tableau
         let art = createSymbol(type: .slack)
         rows[art] = Row(row)
@@ -550,7 +550,7 @@ public final class Solver {
      This method performs iterations of Phase 2 of the simplex method
      until the objective function reaches a minimum.
      */
-    private func optimize(objective: Row) throws {
+    private func optimize(objective: Row) throws(CassowaryError) {
         while true {
             guard let entering = objective.getEnteringSymbol() else {
                 return
@@ -567,7 +567,7 @@ public final class Solver {
         }
     }
 
-    private func dualOptimize() throws {
+    private func dualOptimize() throws(CassowaryError) {
         while let leaving = infeasibleRows.popLast() {
             guard let row = rows[leaving], row.constant < 0.0 else {
                 continue

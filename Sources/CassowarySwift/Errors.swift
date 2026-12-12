@@ -74,7 +74,7 @@ public enum CassowaryError: Error, @unchecked Sendable {
         let otherConstraints = allConstraints.filter { $0 != constraint }
 
         var output = [
-            "Unable to simultanously satisfy constraints.",
+            "Unable to simultaneously satisfy constraints.",
             "\tConflicting constraint: \(constraint)",
             "\t\n",
             "\tThe constraint conflicts with one of the following"

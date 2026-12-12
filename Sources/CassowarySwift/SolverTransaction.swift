@@ -57,7 +57,7 @@ public class SolverTransaction {
     ///
     /// If a previous call to `cancel` was made prior to `apply`, changes are
     /// ignored.
-    public func apply(updateVariables: Bool = true) throws {
+    public func apply(updateVariables: Bool = true) throws(CassowaryError) {
         if isCancelled {
             return
         }
