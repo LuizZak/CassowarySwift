@@ -31,10 +31,7 @@
 
  */
 
-import Foundation
-
 final class Row: CustomStringConvertible {
-
     private(set) var constant: Double
 
     var cells: SymbolOrderedDictionary<Double> = [:]

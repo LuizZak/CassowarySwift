@@ -264,7 +264,7 @@ public enum SolverSerializer {
         }
     }
 
-    public enum Error: Swift.Error {
+    public enum Error: Swift.Error, @unchecked Sendable {
         case duplicatedVariableName(_ name: String)
         case undefinedVariable(_ name: String)
         case unknownTransactionOperation(_ name: String)

@@ -31,7 +31,7 @@
 
  */
 
-public enum RelationalOperator: String, Codable {
+public enum RelationalOperator: String, Codable, Sendable {
     case lessThanOrEqual
     case equal
     case greaterThanOrEqual

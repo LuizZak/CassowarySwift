@@ -31,31 +31,31 @@
 
  */
 
-public enum CassowaryError: Error {
+public enum CassowaryError: Error, @unchecked Sendable {
     /// An internal error.
     case internalError(String)
-    
+
     /// The constraint is a non-linear expression, which isn't supported
     case nonLinear
-    
+
     /// The constraint is not added to the solver
     case unknownConstraint(Constraint)
-    
+
     /// The constraint already exists in the solver
     case duplicateConstraint(Constraint)
-    
+
     /// The constraint cannot be satisfied by the solver
     case unsatisfiableConstraint(Constraint, [Constraint])
-    
+
     /// The variable has not been added as an edit variable
     case unknownEditVariable
-    
+
     /// The variable has already been added as an edit variable
     case duplicateEditVariable
-    
+
     /// The strength cannot be set to 'Required'
     case requiredFailure
-    
+
     /// An internal solver error.
     case internalSolver(String)
 
@@ -77,10 +77,10 @@ public enum CassowaryError: Error {
             "Unable to simultanously satisfy constraints.",
             "\tConflicting constraint: \(constraint)",
             "\t\n",
-            "\tThe constraint conflicts with one of the following"]
+            "\tThe constraint conflicts with one of the following"
+        ]
         output.append(contentsOf: otherConstraints.map { "\t\t\($0)"})
 
         return output.joined(separator: "\n")
     }
-
 }

@@ -33,15 +33,10 @@
 
 
 public final class Strength {
-
-    public static var REQUIRED: Double = create(1000.0, 1000.0, 1000.0)
-
-    public static var STRONG: Double = create(1.0, 0.0, 0.0)
-
-    public static var MEDIUM: Double = create(0.0, 1.0, 0.0)
-
-    public static var WEAK: Double = create(0.0, 0.0, 1.0)
-
+    public static let REQUIRED: Double = create(1000.0, 1000.0, 1000.0)
+    public static let STRONG: Double = create(1.0, 0.0, 0.0)
+    public static let MEDIUM: Double = create(0.0, 1.0, 0.0)
+    public static let WEAK: Double = create(0.0, 0.0, 1.0)
 
     public static func create(_ a: Double, _ b: Double, _ c: Double, _ w: Double) -> Double {
         var result = 0.0
@@ -58,20 +53,23 @@ public final class Strength {
     public static func clip(_ value: Double) -> Double {
         return max(0.0, min(REQUIRED, value))
     }
-    
+
     public static func readableString(_ strength: Double) -> String {
         switch strength {
         case Strength.REQUIRED:
             return "REQUIRED"
+
         case Strength.STRONG:
             return "STRONG"
+
         case Strength.MEDIUM:
             return "MEDIUM"
+
         case Strength.WEAK:
             return "WEAK"
+
         default:
             return "\(strength)"
         }
     }
-
 }

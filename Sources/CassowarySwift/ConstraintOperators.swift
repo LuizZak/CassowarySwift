@@ -127,23 +127,14 @@ public func * (_ coefficient: Double, _ variable: Variable) -> Term {
 public func + (_ first: Expression, _ second: Expression) -> Expression {
     // TODO: do we need to copy term objects?
 
-    var terms = [Term]()
-    terms.append(contentsOf: first.terms)
-    terms.append(contentsOf: second.terms)
-
-    return Expression(terms: terms, constant: first.constant + second.constant)
+    return Expression(terms: first.terms + second.terms, constant: first.constant + second.constant)
         .addingDebugDescription("(\(first.debugDescription)) + (\(second.debugDescription))")
 }
 
 public func + (_ first: Expression, _ second: Term) -> Expression {
     // TODO: do we need to copy term objects?
 
-    var terms = [Term]()
-
-    terms.append(contentsOf: first.terms)
-    terms.append(second)
-
-    return Expression(terms: terms, constant: first.constant)
+    return Expression(terms: first.terms + [second], constant: first.constant)
         .addingDebugDescription("(\(first.debugDescription)) + (\(second.debugDescription))")
 }
 
@@ -184,10 +175,7 @@ public func + (_ term: Term, _ expression: Expression) -> Expression {
 }
 
 public func + (_ first: Term, _ second: Term) -> Expression {
-    var terms = [Term]()
-    terms.append(first)
-    terms.append(second)
-    return Expression(terms: terms)
+    return Expression(terms: [first, second])
         .addingDebugDescription("(\(first.debugDescription)) + (\(second.debugDescription))")
 }
 
@@ -519,10 +507,10 @@ public func >= (_ constant: Double, _ variable: Variable) -> Constraint {
 }
 
 // MARK: - Constraint strength modifier
-public func modifyStrength(_ constraint: Constraint, _ strength: Double) -> Constraint {
-    return Constraint(other: constraint, strength: strength)
-}
-
 public func modifyStrength(_ strength: Double, _ constraint: Constraint) -> Constraint {
     return modifyStrength(constraint, strength)
+}
+
+public func modifyStrength(_ constraint: Constraint, _ strength: Double) -> Constraint {
+    return Constraint(other: constraint, strength: strength)
 }
